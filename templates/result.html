@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Результат</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    
+  {% if total_co2 > 10 %}
+  <div class="result-bad">
+  {% elif total_co2 > 5 %}
+  <div class="result-avg">
+  {% else %}
+  <div class="result-good">
+  {% endif %}
+  
+      <h1>Твой углеродный след (CO2): <span>{{ total_co2 }} кг CO₂</span></h1>
+      <p>{{ suggestion }}</p>
+      <a href="/"><button>Посчитать снова (CO2)</button></a>
+      
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Эко_Счетчик</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Эко_Счетчик: Посчитай свой углеродный (CO2) след. </h1>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="error">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="/" method="POST">
+        <div class="form-group">
+            <label for="transport">Сколько примерно k/m ты проехал на машине за неделю?</label>
+            <input type="number" id="transport" name="transport" step="0.1" placeholder="0.0" required>
+            <small>Введи 0, если не ездил.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="electricity">Сколько примерно кВт⋅ч электроэнергии потребили дома за неделю?</label>
+            <input type="number" id="electricity" name="electricity" step="0.1" placeholder="0.0" required>
+        </div>
+        
+        <button type="submit">Посчитать след (CO2)</button>
+    </form>
+</div>
+</body>
+</html>
